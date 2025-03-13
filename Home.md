@@ -29,23 +29,6 @@ Welcome to the FE-Todo wiki!
 <li>즉시 실행 함수(IIFE, Immediately Invoked Function Expression)를 사용하여 <strong>Store 객체를 한 번만 생성</strong>하고, 이를 <code inline="">export default</code>로 제공했다.</li>
 <li>따라서 <code inline="">import Store from "./store.js";</code> 하면 <strong>항상 동일한 Store 인스턴스를 참조</strong>하게 된다.</li>
 </ul>
-<h3><strong>📌 코드에서 적용된 부분</strong></h3>
-<pre><code class="language-js">const Store = (function () {
-    let kanbanNodes = null;
-
-    if (kanbanNodes === null) initStore();  // 최초 실행 시 데이터 로드
-
-    const setData = ({ columns }) =&gt; {
-        kanbanNodes = columns;
-    };
-
-    const getData = () =&gt; kanbanNodes;
-
-    const render = () =&gt; renderKanban(kanbanNodes);
-
-    return { setData, getData, render };
-})();
-</code></pre>
 <ul>
 <li>즉시 실행 함수로 Store를 한 번만 생성해 <strong>싱글톤 패턴을 적용</strong>.</li>
 <li><code inline="">Store.setData()</code>, <code inline="">Store.getData()</code>, <code inline="">Store.render()</code> 같은 메서드를 통해 <strong>전역에서 동일한 상태를 조작</strong> 가능.</li>
