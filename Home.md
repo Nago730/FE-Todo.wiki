@@ -1,20 +1,11 @@
 Welcome to the FE-Todo wiki!
 
-- [모달](#모달)
-- [이벤트 위임](#이벤트-위임)
-- [스토어 계층 도입](#스토어)
+- [Store](#Store)
 
-# 모달
-
-
-# 이벤트 위임
-
-
-# 스토어
-
+# Store
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h3>📌 Kanban Store 설계 개요</h3>
+<!--StartFragment--><html><head></head><body><h3>📌 Store 설계 개요</h3>
 <p>이 코드는 <strong>싱글톤 패턴(Singleton Pattern)</strong>, <strong>클로저(Closure)</strong>, 그리고 <strong>fetch API</strong>를 활용하여 Kanban 보드의 상태를 관리하고 데이터를 가져오는 방식을 구현했다.</p>
 <hr>
 <h2>1️⃣ 싱글톤 패턴 (Singleton Pattern)</h2>
