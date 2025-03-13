@@ -46,17 +46,6 @@ Welcome to the FE-Todo wiki!
 <li><code inline="">kanbanNodes</code>는 Store 내부에서 선언되며, <code inline="">setData()</code>와 <code inline="">getData()</code>를 통해서만 접근 가능하다.</li>
 <li><code inline="">kanbanNodes</code>는 Store 내부에서 유지되며, <strong>외부에서는 직접 변경할 수 없음</strong>.</li>
 </ul>
-<h3><strong>📌 코드에서 적용된 부분</strong></h3>
-<pre><code class="language-js">const Store = (function () {
-    let kanbanNodes = null;  // 클로저를 활용한 상태 보호
-
-    const setData = ({ columns }) =&gt; {
-        kanbanNodes = columns;
-    };
-
-    const getData = () =&gt; kanbanNodes;
-})();
-</code></pre>
 <ul>
 <li><code inline="">kanbanNodes</code>는 Store 내부에 존재하므로 <strong>외부에서 직접 변경할 수 없음</strong>.</li>
 <li><code inline="">setData()</code>를 통해서만 값을 변경할 수 있으며, 이로 인해 <strong>불변성이 유지</strong>된다.</li>
@@ -75,17 +64,6 @@ Welcome to the FE-Todo wiki!
 <li>데이터를 가져온 후 <code inline="">Store.setData(data)</code>를 호출하여 스토어를 업데이트하고, UI를 다시 렌더링한다.</li>
 <li><code inline="">catch()</code>를 사용해 <strong>오류를 처리</strong>하고, 데이터를 가져오는 과정에서 문제가 생기면 로그를 출력하도록 했다.</li>
 </ul>
-<h3><strong>📌 코드에서 적용된 부분</strong></h3>
-<pre><code class="language-js">function initStore() {
-    fetch(".././data/mock.json")
-        .then(response =&gt; response.json())
-        .then(data =&gt; {
-            Store.setData(data);
-            Store.render();  // 데이터 로드 후 UI 갱신
-        })
-        .catch(error =&gt; console.error(`데이터 로드 오류: ${error})`));
-}
-</code></pre>
 <ul>
 <li><code inline="">fetch()</code>를 사용해 JSON 데이터를 가져온 후, <code inline="">Store.setData(data)</code>를 호출하여 상태를 업데이트함.</li>
 <li>데이터를 다 가져온 후 UI를 업데이트하도록 <code inline="">Store.render()</code>를 호출함.</li>
